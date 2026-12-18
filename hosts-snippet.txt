@@ -1,10 +1,28 @@
 # Atmosphere DNS mitm — Dark Souls Remastered (Switch) NEX lab
 # File: atmosphere/hosts/emummc.txt  OR  atmosphere/hosts/sysmmc.txt
 #
-# PC ICS IP: 192.168.137.1
+# Replace <LAB_IP> / <LAB_IP2> with the two NNCS server addresses.
 # enable_dns_mitm = u8!0x1  in atmosphere/config/system_settings.ini
-# Full power-off reboot after editing.
+# Reboot after editing (a warm /power restart also reloads the hosts file).
+#
+# Priority note: later entries in this file are inserted at the front of
+# Atmosphere's redirection list and win on first match. Keep the specific
+# entries below the catch-all wildcard.
+#
+# The game queries the literal hostnames `nncs1-%.n.n.srv.nintendo.net` and
+# `nncs2-%.n.n.srv.nintendo.net`. Atmosphere's hosts parser drops lines that
+# contain `%`, so use wildcard patterns for them instead:
+#   *nncs1-* -> primary NNCS IP
+#   *nncs2-* -> secondary NNCS IP (must differ from primary for NAT check)
+#
+# fhd-darwin-prod.fromsoftware-game.net is FromSoftware's FromNet game server
+# (TCP 10901), not NEX. This repo does not implement FromNet; redirect it to
+# the lab to keep the console away from the public FromSoftware server.
 
-192.168.137.1  g2c126c00-lp1.s.n.srv.nintendo.net
-192.168.137.1  nncs1-lp1.n.n.srv.nintendo.net
-192.168.137.1  nncs2-lp1.n.n.srv.nintendo.net
+<LAB_IP>   g2c126c00-lp1.s.n.srv.nintendo.net
+<LAB_IP>   nncs1-lp1.n.n.srv.nintendo.net
+<LAB_IP2>  nncs2-lp1.n.n.srv.nintendo.net
+<LAB_IP>   *nncs1-*
+<LAB_IP2>  *nncs2-*
+<LAB_IP>   *nintendo*
+<LAB_IP>   fhd-darwin-prod.fromsoftware-game.net
